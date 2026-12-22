@@ -57,7 +57,8 @@ for c in fl:
           <td class="num">{pos_txt}</td>
         </tr>""")
 
-n_campi = len({o["campus"] for o in geral})
+chaves_fl = {separa(c["curso"]) for c in fl}
+n_campi = len({o["campus"] for o in geral if separa(o["curso"]) in chaves_fl})
 
 pagina = f"""<!DOCTYPE html>
 <html lang="pt-BR">

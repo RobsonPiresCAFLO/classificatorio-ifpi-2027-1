@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparativo Piauí – Resultado Exame Classificatório 2027.1 – IFPI</title>
+<style>
+  :root {
+    --verde: #2f9e41; --verde-esc: #1d6b2b; --verde-claro: #e9f6eb;
+    --vermelho: #cd191e; --tinta: #1f2a24; --suave: #5c6b62; --fundo: #f4f7f5; --linha: #e3e9e5;
+    --ouro: #e0a800; --prata: #9aa7b0; --bronze: #c07a3c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, "Open Sans", system-ui, sans-serif;
+         color: var(--tinta); background: var(--fundo); line-height: 1.4; }
+  .topo { background: #fff; border-bottom: 6px solid var(--verde); }
+  .topo-in { max-width: 1100px; margin: 0 auto; padding: 18px 20px; display: flex;
+             align-items: center; gap: 24px; flex-wrap: wrap; }
+  .topo img { height: 64px; width: auto; }
+  .titulo { flex: 1 1 320px; }
+  .titulo h1 { margin: 0; font-size: clamp(1.4rem, 3.2vw, 2.2rem); color: var(--verde-esc); }
+  .titulo p { margin: 4px 0 0; color: var(--suave); }
+  .faixa { background: var(--verde); color: #fff; }
+  .faixa-in { max-width: 1100px; margin: 0 auto; padding: 12px 20px; display: flex; gap: 10px;
+              flex-wrap: wrap; justify-content: center; }
+  .chip { color: #fff; text-decoration: none; background: rgba(255,255,255,.15);
+          border: 1px solid rgba(255,255,255,.35); padding: 6px 12px; border-radius: 999px;
+          font-size: .9rem; white-space: nowrap; }
+  .chip:hover, .chip:focus-visible { background: #fff; color: var(--verde-esc); outline: none; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 24px; }
+
+  .resumo h2 { margin: 0 0 4px; font-size: 1.2rem; color: var(--verde-esc); }
+  .resumo > p { margin: 0 0 14px; color: var(--suave); font-size: .92rem; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 165px), 1fr)); gap: 12px; }
+  .kpi { background: #fff; border-radius: 14px; padding: 14px; text-decoration: none; color: inherit;
+         box-shadow: 0 2px 10px rgba(0,0,0,.06); display: grid; gap: 2px; border-top: 4px solid var(--verde); }
+  .kpi:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+  .kpi-ic { font-size: 1.4rem; }
+  .kpi-nome { font-weight: 600; font-size: .9rem; }
+  .kpi-pos { font-size: 2rem; font-weight: 800; color: var(--verde-esc); line-height: 1.1; }
+  .kpi-pos small { font-size: .8rem; font-weight: 600; margin-left: 6px; color: var(--suave);
+                   background: #eef2ef; padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+  .kpi-sub { font-size: .78rem; color: var(--suave); }
+
+  .curso { background: #fff; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.06);
+           padding: 20px; scroll-margin-top: 12px; }
+  .curso-cab { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .curso-cab .ic { font-size: 2rem; width: 52px; height: 52px; display: grid; place-items: center;
+                   background: var(--verde-claro); border-radius: 12px; flex: none; }
+  .curso-cab h2 { margin: 0; font-size: 1.3rem; color: var(--verde-esc); }
+  .curso-cab p { margin: 2px 0 0; color: var(--suave); font-size: .88rem; }
+
+  .cab-tabela, .linha { display: grid; grid-template-columns: 52px minmax(150px, 1.1fr) 2fr 170px;
+                         gap: 14px; align-items: center; }
+  .cab-tabela { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--suave);
+                padding: 0 10px 8px; border-bottom: 2px solid var(--linha); }
+  .ranking { list-style: none; margin: 0; padding: 0; }
+  .linha { padding: 10px; border-bottom: 1px solid var(--linha); }
+  .linha.destaque { background: var(--verde-claro); border-radius: 10px; border: 2px solid var(--verde);
+                    margin: 4px 0; }
+  .linha.destaque .campus strong::after { content: "★"; color: var(--verde); margin-left: 6px; }
+  .pos { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+         background: #eef2ef; color: var(--suave); }
+  .pos.ouro { background: var(--ouro); color: #fff; }
+  .pos.prata { background: var(--prata); color: #fff; }
+  .pos.bronze { background: var(--bronze); color: #fff; }
+  .campus { display: grid; }
+  .campus small, .primeiro small, .ultimos small { color: var(--suave); font-size: .76rem; }
+  .primeiro { display: grid; gap: 3px; min-width: 0; }
+  .barra { position: relative; height: 26px; background: #eef2ef; border-radius: 6px; overflow: hidden; }
+  .barra::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p);
+                   background: linear-gradient(90deg, #5cbf6d, var(--verde)); border-radius: 6px; }
+  .destaque .barra::before { background: linear-gradient(90deg, var(--verde), var(--verde-esc)); }
+  .barra b { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: #fff;
+             font-size: .95rem; text-shadow: 0 1px 1px rgba(0,0,0,.25); }
+  .primeiro small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ultimos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .ultimos .u { min-width: 38px; text-align: center; padding: 4px 6px; border-radius: 8px; font-weight: 700;
+                background: #fbeaea; color: var(--vermelho); font-size: .92rem; }
+  .ultimos small { flex-basis: 100%; }
+  .nota { margin: 12px 0 0; font-size: .84rem; color: var(--suave); }
+
+  footer { text-align: center; color: var(--suave); font-size: .82rem; padding: 0 16px 32px; }
+
+  @media (max-width: 720px) {
+    .cab-tabela { display: none; }
+    .linha { grid-template-columns: 44px 1fr; grid-template-areas: "pos campus" "pos primeiro" "pos ultimos";
+             row-gap: 6px; }
+    .pos { grid-area: pos; align-self: start; }
+    .campus { grid-area: campus; } .primeiro { grid-area: primeiro; } .ultimos { grid-area: ultimos; }
+    .ultimos small { flex-basis: auto; }
+    .ultimos::before { content: "3 últimos:"; font-size: .76rem; color: var(--suave); }
+    .primeiro small { white-space: normal; }
+    .topo img { height: 48px; }
+    .curso { padding: 16px 10px; }
+  }
+
+  .abas { background: #fff; border-bottom: 1px solid #e3e9e5; position: sticky; top: 0; z-index: 10; }
+  .abas-in { max-width: 1200px; margin: 0 auto; padding: 0 12px; display: flex; gap: 4px;
+             overflow-x: auto; scrollbar-width: none; }
+  .abas a { padding: 12px 16px; text-decoration: none; color: #5c6b62; font-weight: 600; font-size: .95rem;
+            border-bottom: 4px solid transparent; white-space: nowrap; }
+  .abas a:hover, .abas a:focus-visible { color: #1d6b2b; outline: none; background: #f4f7f5; }
+  .abas a.ativo { color: #1d6b2b; border-bottom-color: #2f9e41; }
+  .pdfs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .pdfs a { color: #1d6b2b; background: #e9f6eb; padding: 6px 12px; border-radius: 999px;
+            text-decoration: none; font-weight: 600; }
+  .pdfs a:hover { background: #2f9e41; color: #fff; }
+  @media (max-width: 480px) {
+    .abas a { flex: 1; text-align: center; padding: 10px 4px; font-size: .8rem; white-space: normal; line-height: 1.25; }
+  }
+  @media print { .abas { display: none; } }
+
+  @media print {
+    .faixa { display: none; } body { background: #fff; }
+    .curso, .kpi { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-in">
+      <img src="../assets/Logo-IFPI-Floriano-Horizontal.png" alt="Instituto Federal do Piauí – Campus Floriano">
+      <div class="titulo">
+        <h1>Resultado Exame Classificatório 2027.1</h1>
+        <p>Comparativo entre os campi do IFPI que ofertam os mesmos cursos do Campus Floriano</p>
+      </div>
+    </div>
+  </header>
+  <nav class="abas" aria-label="Páginas do resultado"><div class="abas-in"><a href="../">🏠 Início</a><a href="../floriano/">🏆 Melhores de Floriano</a><a href="../piaui/" class="ativo" aria-current="page">📍 Comparativo Piauí</a></div></nav>
+  <nav class="faixa" aria-label="Cursos"><div class="faixa-in"><a class="chip" href="#c-administrao">📊 Administração</a><a class="chip" href="#c-edificaes">🏗️ Edificações</a><a class="chip" href="#c-eletromecnica">⚙️ Eletromecânica</a><a class="chip" href="#c-informtica">💻 Informática</a><a class="chip" href="#c-meio-ambiente">🌱 Meio Ambiente</a><a class="chip" href="#c-desenvolvimento-de-sistemas">🧑‍💻 Desenvolvimento de Sistemas</a></div></nav>
+  <main>
+    <section class="resumo">
+      <h2>Posição do Campus Floriano</h2>
+      <p>Classificação pela pontuação do 1º colocado de cada curso, comparada com as demais ofertas do mesmo curso no IFPI.</p>
+      <div class="kpis">
+      <a class="kpi" href="#c-administrao">
+        <span class="kpi-ic" aria-hidden="true">📊</span>
+        <span class="kpi-nome">Administração</span>
+        <span class="kpi-pos">5º<small>empate</small></span>
+        <span class="kpi-sub">entre 21 ofertas · 1º lugar com 54 pts</span>
+      </a>
+      <a class="kpi" href="#c-edificaes">
+        <span class="kpi-ic" aria-hidden="true">🏗️</span>
+        <span class="kpi-nome">Edificações</span>
+        <span class="kpi-pos">1º</span>
+        <span class="kpi-sub">entre 3 ofertas · 1º lugar com 53 pts</span>
+      </a>
+      <a class="kpi" href="#c-eletromecnica">
+        <span class="kpi-ic" aria-hidden="true">⚙️</span>
+        <span class="kpi-nome">Eletromecânica</span>
+        <span class="kpi-pos">1º<small>exclusivo</small></span>
+        <span class="kpi-sub">só Floriano oferta · 1º lugar com 55 pts</span>
+      </a>
+      <a class="kpi" href="#c-informtica">
+        <span class="kpi-ic" aria-hidden="true">💻</span>
+        <span class="kpi-nome">Informática</span>
+        <span class="kpi-pos">5º<small>empate</small></span>
+        <span class="kpi-sub">entre 16 ofertas · 1º lugar com 54 pts</span>
+      </a>
+      <a class="kpi" href="#c-meio-ambiente">
+        <span class="kpi-ic" aria-hidden="true">🌱</span>
+        <span class="kpi-nome">Meio Ambiente</span>
+        <span class="kpi-pos">2º</span>
+        <span class="kpi-sub">entre 4 ofertas · 1º lugar com 52 pts</span>
+      </a>
+      <a class="kpi" href="#c-desenvolvimento-de-sistemas">
+        <span class="kpi-ic" aria-hidden="true">🧑‍💻</span>
+        <span class="kpi-nome">Desenvolvimento de Sistemas</span>
+        <span class="kpi-pos">3º</span>
+        <span class="kpi-sub">entre 4 ofertas · 1º lugar com 48 pts</span>
+      </a>
+      </div>
+    </section>
+    <section class="curso" id="c-administrao">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">📊</span>
+        <div>
+          <h2>Administração</h2>
+          <p>Técnico Integrado ao Médio · 21 ofertas comparadas</p>
+        </div>
+      </header>
+      <div class="cab-tabela" aria-hidden="true">
+        <span>Pos.</span><span>Campus</span><span>Pontuação do 1º lugar (de 60)</span><span>3 últimos aprovados</span>
+      </div>
+      <ol class="ranking">
+        <li class="linha">
+          <span class="pos ouro">1º</span>
+          <span class="campus"><strong>Picos</strong>
+            <small>Manhã · 60 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:98.3%"><b>59</b></span>
+            <small>Lara Beatriz Moura Mauriz · Port. 29 · Mat. 30</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 58º ao 60º colocado"><span class="u">28</span><span class="u">27</span><span class="u">26</span><small>58º ao 60º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos prata">2º</span>
+          <span class="campus"><strong>São João do Piauí</strong>
+            <small>Manhã · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:95.0%"><b>57</b></span>
+            <small>Gustavo Ribeiro Rodrigues · Port. 30 · Mat. 27</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">16</span><span class="u">16</span><span class="u">14</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos bronze">3º</span>
+          <span class="campus"><strong>Cocal</strong>
+            <small>Manhã · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:93.3%"><b>56</b></span>
+            <small>Heloa da Cunha Santos · Port. 30 · Mat. 26</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">13</span><span class="u">9</span><span class="u">6</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">4º</span>
+          <span class="campus"><strong>Paulistana</strong>
+            <small>Tarde · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:91.7%"><b>55</b></span>
+            <small>Isaac Borges Rodrigues · Port. 28 · Mat. 27</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">24</span><span class="u">21</span><span class="u">20</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha destaque">
+          <span class="pos ">5º</span>
+          <span class="campus"><strong>Floriano</strong>
+            <small>Manhã · 30 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:90.0%"><b>54</b></span>
+            <small>Joao Lucas Vieira Reis · Port. 30 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 28º ao 30º colocado"><span class="u">35</span><span class="u">33</span><span class="u">30</span><small>28º ao 30º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">5º</span>
+          <span class="campus"><strong>Parnaíba</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:90.0%"><b>54</b></span>
+            <small>Allyson Jesus Rodrigues Fontenele · Port. 30 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">25</span><span class="u">21</span><span class="u">17</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">5º</span>
+          <span class="campus"><strong>Uruçuí</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:90.0%"><b>54</b></span>
+            <small>Laura Santana Hahn · Port. 29 · Mat. 25</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">17</span><span class="u">14</span><span class="u">12</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">8º</span>
+          <span class="campus"><strong>Corrente</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:88.3%"><b>53</b></span>
+            <small>Ana Luiza Jacobina Franca · Port. 29 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">21</span><span class="u">18</span><span class="u">14</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">8º</span>
+          <span class="campus"><strong>Piripiri</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:88.3%"><b>53</b></span>
+            <small>Ana Lia de Oliveira Alves · Port. 30 · Mat. 23</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">18</span><span class="u">15</span><span class="u">11</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">10º</span>
+          <span class="campus"><strong>Angical</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:86.7%"><b>52</b></span>
+            <small>Kathleen Rayara Ferreira Lima · Port. 29 · Mat. 23</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">25</span><span class="u">21</span><span class="u">19</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">10º</span>
+          <span class="campus"><strong>São Raimundo Nonato</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:86.7%"><b>52</b></span>
+            <small>Murilo Emidio de Negreiros · Port. 29 · Mat. 23</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">16</span><span class="u">13</span><span class="u">11</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">10º</span>
+          <span class="campus"><strong>Teresina Central</strong>
+            <small>Tarde · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:86.7%"><b>52</b></span>
+            <small>Damaris Rodrigues Marques · Port. 29 · Mat. 23</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">23</span><span class="u">18</span><span class="u">10</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">13º</span>
+          <span class="campus"><strong>Valença</strong>
+            <small>Manhã e Tarde · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:85.0%"><b>51</b></span>
+            <small>Saphira Henrique Soares da Silva · Port. 29 · Mat. 22</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">16</span><span class="u">15</span><span class="u">12</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">14º</span>
+          <span class="campus"><strong>Barras</strong>
+            <small>Manhã · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:83.3%"><b>50</b></span>
+            <small>Maria Vitoria Santos Peres · Port. 29 · Mat. 21</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">14</span><span class="u">13</span><span class="u">11</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">15º</span>
+          <span class="campus"><strong>Pedro II</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:81.7%"><b>49</b></span>
+            <small>Davi Robert Pereira · Port. 30 · Mat. 19</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">20</span><span class="u">20</span><span class="u">16</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">16º</span>
+          <span class="campus"><strong>Altos</strong>
+            <small>Manhã · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:80.0%"><b>48</b></span>
+            <small>Samya Beatriz Cardoso Rodrigues · Port. 30 · Mat. 18</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">16</span><span class="u">14</span><span class="u">12</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">16º</span>
+          <span class="campus"><strong>Oeiras</strong>
+            <small>Tarde · 35 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:80.0%"><b>48</b></span>
+            <small>Elias Primo da Silva Neto · Port. 27 · Mat. 21</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 33º ao 35º colocado"><span class="u">24</span><span class="u">21</span><span class="u">21</span><small>33º ao 35º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">18º</span>
+          <span class="campus"><strong>Dirceu Arcoverde</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:78.3%"><b>47</b></span>
+            <small>Vinicius Henrique da Silva Moura · Port. 27 · Mat. 20</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">28</span><span class="u">15</span><span class="u">6</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">18º</span>
+          <span class="campus"><strong>Esperantina</strong>
+            <small>Manhã · 76 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:78.3%"><b>47</b></span>
+            <small>Harianny Freitas Quaresma Farias · Port. 30 · Mat. 17</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 74º ao 76º colocado"><span class="u">16</span><span class="u">11</span><span class="u">8</span><small>74º ao 76º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">20º</span>
+          <span class="campus"><strong>Campo Maior</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:75.0%"><b>45</b></span>
+            <small>Raylla Gomes de Moura · Port. 28 · Mat. 17</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">20</span><span class="u">19</span><span class="u">17</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">20º</span>
+          <span class="campus"><strong>Pio IX</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:75.0%"><b>45</b></span>
+            <small>Samira Layla Villca Melo · Port. 29 · Mat. 16</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">20</span><span class="u">20</span><span class="u">20</span><small>38º ao 40º</small></span>
+        </li>
+      </ol>
+    </section>
+    <section class="curso" id="c-edificaes">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">🏗️</span>
+        <div>
+          <h2>Edificações</h2>
+          <p>Técnico Integrado ao Médio · 3 ofertas comparadas</p>
+        </div>
+      </header>
+      <div class="cab-tabela" aria-hidden="true">
+        <span>Pos.</span><span>Campus</span><span>Pontuação do 1º lugar (de 60)</span><span>3 últimos aprovados</span>
+      </div>
+      <ol class="ranking">
+        <li class="linha destaque">
+          <span class="pos ouro">1º</span>
+          <span class="campus"><strong>Floriano</strong>
+            <small>Manhã · 30 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:88.3%"><b>53</b></span>
+            <small>Gabriel Coelho Romeiro Cardoso · Port. 29 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 28º ao 30º colocado"><span class="u">34</span><span class="u">33</span><span class="u">32</span><small>28º ao 30º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos prata">2º</span>
+          <span class="campus"><strong>Teresina Zona Sul</strong>
+            <small>Tarde · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:83.3%"><b>50</b></span>
+            <small>Arthur Ferraz Moreira Lima · Port. 30 · Mat. 20</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">20</span><span class="u">16</span><span class="u">15</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos bronze">3º</span>
+          <span class="campus"><strong>Parnaíba</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:81.7%"><b>49</b></span>
+            <small>Miguel Heytor Oliveira Souza Alves · Port. 29 · Mat. 20</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">21</span><span class="u">18</span><span class="u">18</span><small>38º ao 40º</small></span>
+        </li>
+      </ol>
+    </section>
+    <section class="curso" id="c-eletromecnica">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">⚙️</span>
+        <div>
+          <h2>Eletromecânica</h2>
+          <p>Técnico Integrado ao Médio · 1 oferta</p>
+        </div>
+      </header>
+      <div class="cab-tabela" aria-hidden="true">
+        <span>Pos.</span><span>Campus</span><span>Pontuação do 1º lugar (de 60)</span><span>3 últimos aprovados</span>
+      </div>
+      <ol class="ranking">
+        <li class="linha destaque">
+          <span class="pos ouro">1º</span>
+          <span class="campus"><strong>Floriano</strong>
+            <small>Manhã · 30 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:91.7%"><b>55</b></span>
+            <small>Clara Beatriz Alves dos Reis · Port. 30 · Mat. 25</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 28º ao 30º colocado"><span class="u">25</span><span class="u">23</span><span class="u">23</span><small>28º ao 30º</small></span>
+        </li>
+      </ol><p class="nota">Curso ofertado apenas pelo Campus Floriano neste exame.</p>
+    </section>
+    <section class="curso" id="c-informtica">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">💻</span>
+        <div>
+          <h2>Informática</h2>
+          <p>Técnico Integrado ao Médio · 16 ofertas comparadas</p>
+        </div>
+      </header>
+      <div class="cab-tabela" aria-hidden="true">
+        <span>Pos.</span><span>Campus</span><span>Pontuação do 1º lugar (de 60)</span><span>3 últimos aprovados</span>
+      </div>
+      <ol class="ranking">
+        <li class="linha">
+          <span class="pos ouro">1º</span>
+          <span class="campus"><strong>Teresina Central</strong>
+            <small>Manhã · 120 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:98.3%"><b>59</b></span>
+            <small>Jose Daniel Santos Carvalho · Port. 30 · Mat. 29</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 118º ao 120º colocado"><span class="u">19</span><span class="u">18</span><span class="u">18</span><small>118º ao 120º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos prata">2º</span>
+          <span class="campus"><strong>Piripiri</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:95.0%"><b>57</b></span>
+            <small>Andre Luiz Mesquita Cruz · Port. 30 · Mat. 27</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">23</span><span class="u">21</span><span class="u">12</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos prata">2º</span>
+          <span class="campus"><strong>São Raimundo Nonato</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:95.0%"><b>57</b></span>
+            <small>Guilherme Welker Silva Franco · Port. 30 · Mat. 27</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">17</span><span class="u">16</span><span class="u">12</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">4º</span>
+          <span class="campus"><strong>Picos</strong>
+            <small>Manhã · 60 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:91.7%"><b>55</b></span>
+            <small>Wanderson Jose do Vale · Port. 30 · Mat. 25</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 58º ao 60º colocado"><span class="u">19</span><span class="u">18</span><span class="u">11</span><small>58º ao 60º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">5º</span>
+          <span class="campus"><strong>Angical</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:90.0%"><b>54</b></span>
+            <small>Paulo Pires de Alencar Sousa · Port. 30 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">16</span><span class="u">16</span><span class="u">15</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha destaque">
+          <span class="pos ">5º</span>
+          <span class="campus"><strong>Floriano</strong>
+            <small>Manhã · 30 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:90.0%"><b>54</b></span>
+            <small>Adilas Carraco de Morais · Port. 29 · Mat. 25</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 28º ao 30º colocado"><span class="u">33</span><span class="u">28</span><span class="u">15</span><small>28º ao 30º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">5º</span>
+          <span class="campus"><strong>Oeiras</strong>
+            <small>Manhã · 30 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:90.0%"><b>54</b></span>
+            <small>Italo dos Santos Ramos · Port. 28 · Mat. 26</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 28º ao 30º colocado"><span class="u">27</span><span class="u">27</span><span class="u">26</span><small>28º ao 30º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">8º</span>
+          <span class="campus"><strong>Altos</strong>
+            <small>Manhã · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:88.3%"><b>53</b></span>
+            <small>Lana Yasmin Monteiro Mendes · Port. 29 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">12</span><span class="u">11</span><span class="u">9</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">8º</span>
+          <span class="campus"><strong>Parnaíba</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:88.3%"><b>53</b></span>
+            <small>Yanka Ellen Silva · Port. 29 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">26</span><span class="u">25</span><span class="u">15</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">10º</span>
+          <span class="campus"><strong>Corrente</strong>
+            <small>Manhã · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:86.7%"><b>52</b></span>
+            <small>Isabella Araujo Marques Leite · Port. 30 · Mat. 22</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">12</span><span class="u">11</span><span class="u">11</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">10º</span>
+          <span class="campus"><strong>São Raimundo Nonato</strong>
+            <small>Tarde · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:86.7%"><b>52</b></span>
+            <small>Pedro Lucas Leite Ferreira Arrais · Port. 28 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">21</span><span class="u">20</span><span class="u">17</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">12º</span>
+          <span class="campus"><strong>Barras</strong>
+            <small>Manhã · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:85.0%"><b>51</b></span>
+            <small>Mickael Kennerson da Silva Araujo · Port. 30 · Mat. 21</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">14</span><span class="u">14</span><span class="u">12</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">12º</span>
+          <span class="campus"><strong>Campo Maior</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:85.0%"><b>51</b></span>
+            <small>Luis Lima de Morais Neto · Port. 30 · Mat. 21</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">26</span><span class="u">24</span><span class="u">21</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">12º</span>
+          <span class="campus"><strong>Pedro II</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:85.0%"><b>51</b></span>
+            <small>Lara Louise Santos de Almeida · Port. 29 · Mat. 22</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">20</span><span class="u">19</span><span class="u">19</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">15º</span>
+          <span class="campus"><strong>Esperantina</strong>
+            <small>Manhã · 80 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:83.3%"><b>50</b></span>
+            <small>Maria Vitoria de Sousa Sa Fortes · Port. 28 · Mat. 22</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 78º ao 80º colocado"><span class="u">15</span><span class="u">15</span><span class="u">13</span><small>78º ao 80º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">16º</span>
+          <span class="campus"><strong>Teresina Zona Sul</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:81.7%"><b>49</b></span>
+            <small>Rafael Silva de Sousa Nascimento · Port. 26 · Mat. 23</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">29</span><span class="u">29</span><span class="u">29</span><small>38º ao 40º</small></span>
+        </li>
+      </ol><p class="nota">Sem prova (demanda insuficiente – todos os inscritos aprovados, sem nota): Pio IX, Oeiras, Uruçuí.</p>
+    </section>
+    <section class="curso" id="c-meio-ambiente">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">🌱</span>
+        <div>
+          <h2>Meio Ambiente</h2>
+          <p>Técnico Integrado ao Médio · 4 ofertas comparadas</p>
+        </div>
+      </header>
+      <div class="cab-tabela" aria-hidden="true">
+        <span>Pos.</span><span>Campus</span><span>Pontuação do 1º lugar (de 60)</span><span>3 últimos aprovados</span>
+      </div>
+      <ol class="ranking">
+        <li class="linha">
+          <span class="pos ouro">1º</span>
+          <span class="campus"><strong>Teresina Central</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:91.7%"><b>55</b></span>
+            <small>Carlos Eduardo Carvalho Lucena · Port. 30 · Mat. 25</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">26</span><span class="u">24</span><span class="u">21</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha destaque">
+          <span class="pos prata">2º</span>
+          <span class="campus"><strong>Floriano</strong>
+            <small>Manhã · 30 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:86.7%"><b>52</b></span>
+            <small>Isabelly Saraiva Martins · Port. 28 · Mat. 24</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 28º ao 30º colocado"><span class="u">33</span><span class="u">32</span><span class="u">25</span><small>28º ao 30º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos bronze">3º</span>
+          <span class="campus"><strong>Pedro II</strong>
+            <small>Manhã · 32 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:71.7%"><b>43</b></span>
+            <small>Beatriz Pereira Marques · Port. 28 · Mat. 15</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 30º ao 32º colocado"><span class="u">14</span><span class="u">13</span><span class="u">9</span><small>30º ao 32º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">4º</span>
+          <span class="campus"><strong>Corrente</strong>
+            <small>Manhã · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:70.0%"><b>42</b></span>
+            <small>Eunides Eduarda dos Santos Paiva · Port. 28 · Mat. 14</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">15</span><span class="u">14</span><span class="u">13</span><small>38º ao 40º</small></span>
+        </li>
+      </ol><p class="nota">Sem prova (demanda insuficiente – todos os inscritos aprovados, sem nota): Barras, Esperantina, Valença.</p>
+    </section>
+    <section class="curso" id="c-desenvolvimento-de-sistemas">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">🧑‍💻</span>
+        <div>
+          <h2>Desenvolvimento de Sistemas</h2>
+          <p>Concomitante ou Subsequente · 4 ofertas comparadas</p>
+        </div>
+      </header>
+      <div class="cab-tabela" aria-hidden="true">
+        <span>Pos.</span><span>Campus</span><span>Pontuação do 1º lugar (de 60)</span><span>3 últimos aprovados</span>
+      </div>
+      <ol class="ranking">
+        <li class="linha">
+          <span class="pos ouro">1º</span>
+          <span class="campus"><strong>Teresina Central</strong>
+            <small>Noite · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:91.7%"><b>55</b></span>
+            <small>Helio do Nascimento Almendra Filho · Port. 27 · Mat. 28</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">19</span><span class="u">18</span><span class="u">17</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos prata">2º</span>
+          <span class="campus"><strong>Teresina Central</strong>
+            <small>Tarde · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:88.3%"><b>53</b></span>
+            <small>Maria Candida Nunes Tito · Port. 27 · Mat. 26</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">25</span><span class="u">19</span><span class="u">17</span><small>38º ao 40º</small></span>
+        </li>
+        <li class="linha destaque">
+          <span class="pos bronze">3º</span>
+          <span class="campus"><strong>Floriano</strong>
+            <small>Tarde · 28 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:80.0%"><b>48</b></span>
+            <small>Bruno Vinicios da Silva Pereira · Port. 23 · Mat. 25</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 26º ao 28º colocado"><span class="u">13</span><span class="u">12</span><span class="u">9</span><small>26º ao 28º</small></span>
+        </li>
+        <li class="linha">
+          <span class="pos ">4º</span>
+          <span class="campus"><strong>Altos</strong>
+            <small>Noite · 40 aprovados</small></span>
+          <span class="primeiro">
+            <span class="barra" style="--p:73.3%"><b>44</b></span>
+            <small>Eliane da Cruz Magalhaes Xavier · Port. 22 · Mat. 22</small>
+          </span>
+          <span class="ultimos" title="Pontuação do 38º ao 40º colocado"><span class="u">18</span><span class="u">17</span><span class="u">10</span><small>38º ao 40º</small></span>
+        </li>
+      </ol><p class="nota">Sem prova (demanda insuficiente – todos os inscritos aprovados, sem nota): Picos.</p>
+    </section>
+  </main>
+  <footer>
+    Fonte: Lista geral de aprovados do Exame Classificatório 2027.1 – IFPI (Comissão Organizadora, 22/12/2026).<br>
+    Pontuação = Língua Portuguesa (30) + Matemática (30). Notas iguais dividem a mesma posição.
+    Mesmo curso = mesmo nome e mesma modalidade, em qualquer turno.
+    <br>Veja também o <a href="../floriano/">pódio dos melhores de cada curso de Floriano</a>.
+    <div class="pdfs"><a href="../pdf/lista_aprovados_classificatorio_2027.1_FLORIANO.pdf">📄 Lista oficial – Campus Floriano (PDF)</a><a href="../pdf/lista_aprovados_classificatorio_2027.1_GERAL.pdf">📄 Lista oficial – todos os campi (PDF)</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melhores de Floriano – Resultado Exame Classificatório 2027.1 – IFPI</title>
+<style>
+  :root {
+    --verde: #2f9e41; --verde-esc: #1d6b2b; --verde-claro: #e9f6eb;
+    --vermelho: #cd191e; --tinta: #1f2a24; --suave: #5c6b62; --fundo: #f4f7f5;
+    --ouro: #e0a800; --prata: #9aa7b0; --bronze: #c07a3c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Roboto, "Open Sans", system-ui, sans-serif;
+         color: var(--tinta); background: var(--fundo); line-height: 1.4; }
+  .topo { background: #fff; border-bottom: 6px solid var(--verde); }
+  .topo-in { max-width: 1200px; margin: 0 auto; padding: 18px 20px;
+             display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .topo img { height: 64px; width: auto; }
+  .titulo { flex: 1 1 320px; }
+  .titulo h1 { margin: 0; font-size: clamp(1.4rem, 3.2vw, 2.2rem); color: var(--verde-esc); }
+  .titulo p { margin: 4px 0 0; color: var(--suave); }
+  .resumo { background: var(--verde); color: #fff; }
+  .resumo-in { max-width: 1200px; margin: 0 auto; padding: 12px 20px;
+               display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .chip { color: #fff; text-decoration: none; background: rgba(255,255,255,.15);
+          border: 1px solid rgba(255,255,255,.35); padding: 6px 12px; border-radius: 999px;
+          font-size: .9rem; white-space: nowrap; }
+  .chip:hover, .chip:focus-visible { background: #fff; color: var(--verde-esc); outline: none; }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 40px;
+         display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 24px; }
+  .curso { background: #fff; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,.06);
+           padding: 20px; scroll-margin-top: 12px; display: flex; flex-direction: column; }
+  .curso-cab { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+  .curso-cab .ic { font-size: 2rem; width: 52px; height: 52px; display: grid; place-items: center;
+                   background: var(--verde-claro); border-radius: 12px; flex: none; }
+  .curso-cab h2 { margin: 0; font-size: 1.3rem; color: var(--verde-esc); }
+  .curso-cab p { margin: 2px 0 0; color: var(--suave); font-size: .88rem; }
+
+  .podio { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 8px;
+           margin-top: 12px; }
+  .degrau { display: flex; flex-direction: column; align-items: stretch; text-align: center; }
+  .cand { padding: 0 4px 10px; }
+  .medalha { width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 50%; display: grid;
+             place-items: center; font-weight: 800; color: #fff; font-size: 1rem;
+             box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.15); }
+  .l1 .medalha { background: var(--ouro); width: 56px; height: 56px; font-size: 1.2rem; }
+  .l2 .medalha { background: var(--prata); }
+  .l3 .medalha { background: var(--bronze); }
+  .nome { font-weight: 700; font-size: .95rem; overflow-wrap: anywhere; }
+  .l1 .nome { font-size: 1.05rem; }
+  .parciais { color: var(--suave); font-size: .78rem; margin-top: 2px; }
+  .bloco { border-radius: 10px 10px 0 0; color: #fff; display: flex; flex-direction: column;
+           justify-content: flex-start; align-items: center; padding-top: 12px; }
+  .l1 .bloco { height: 150px; background: linear-gradient(180deg, var(--verde), var(--verde-esc)); }
+  .l2 .bloco { height: 110px; background: linear-gradient(180deg, #45b057, var(--verde)); }
+  .l3 .bloco { height: 80px;  background: linear-gradient(180deg, #5cbf6d, #3fa450); }
+  .total { font-size: 2rem; font-weight: 800; line-height: 1; }
+  .l1 .total { font-size: 2.6rem; }
+  .un { font-size: .75rem; opacity: .9; text-transform: uppercase; letter-spacing: .05em; }
+  .podio + .ultimos { border-top: 4px solid var(--verde-esc); }
+
+  .ultimos { margin-top: 0; padding-top: 16px; }
+  .ultimos h3 { margin: 0 0 10px; font-size: .95rem; color: var(--suave); font-weight: 600; }
+  .ultimos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .ultimos li { display: grid; grid-template-columns: 44px 1fr 72px; align-items: center; gap: 10px; }
+  .pos { font-weight: 700; color: var(--suave); text-align: right; }
+  .barra { height: 12px; border-radius: 6px; background: #e7ece9; position: relative; overflow: hidden; }
+  .barra::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p);
+                  background: #9fb5a6; border-radius: 6px; }
+  .pt { font-weight: 700; text-align: right; }
+  .pt small { font-weight: 400; color: var(--suave); }
+  .corte { margin: 12px 0 0; font-size: .88rem; color: var(--suave); }
+  .corte strong { color: var(--vermelho); }
+
+  footer { text-align: center; color: var(--suave); font-size: .82rem; padding: 0 16px 32px; }
+
+  @media (max-width: 480px) {
+    .topo img { height: 48px; }
+    .curso { padding: 16px 12px; }
+    .nome { font-size: .8rem; } .l1 .nome { font-size: .88rem; }
+    .parciais { font-size: .7rem; }
+    .total { font-size: 1.5rem; } .l1 .total { font-size: 1.9rem; }
+    .l1 .bloco { height: 120px; } .l2 .bloco { height: 88px; } .l3 .bloco { height: 64px; }
+    .medalha { width: 38px; height: 38px; } .l1 .medalha { width: 46px; height: 46px; }
+  }
+
+  .abas { background: #fff; border-bottom: 1px solid #e3e9e5; position: sticky; top: 0; z-index: 10; }
+  .abas-in { max-width: 1200px; margin: 0 auto; padding: 0 12px; display: flex; gap: 4px;
+             overflow-x: auto; scrollbar-width: none; }
+  .abas a { padding: 12px 16px; text-decoration: none; color: #5c6b62; font-weight: 600; font-size: .95rem;
+            border-bottom: 4px solid transparent; white-space: nowrap; }
+  .abas a:hover, .abas a:focus-visible { color: #1d6b2b; outline: none; background: #f4f7f5; }
+  .abas a.ativo { color: #1d6b2b; border-bottom-color: #2f9e41; }
+  .pdfs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .pdfs a { color: #1d6b2b; background: #e9f6eb; padding: 6px 12px; border-radius: 999px;
+            text-decoration: none; font-weight: 600; }
+  .pdfs a:hover { background: #2f9e41; color: #fff; }
+  @media (max-width: 480px) {
+    .abas a { flex: 1; text-align: center; padding: 10px 4px; font-size: .8rem; white-space: normal; line-height: 1.25; }
+  }
+  @media print { .abas { display: none; } }
+
+  @media print {
+    .resumo { display: none; } body { background: #fff; }
+    .curso { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-in">
+      <img src="../assets/Logo-IFPI-Floriano-Horizontal.png" alt="Instituto Federal do Piauí – Campus Floriano">
+      <div class="titulo">
+        <h1>Resultado Exame Classificatório 2027.1</h1>
+        <p>Os 3 primeiros colocados de cada curso · 6 cursos · 178 aprovados</p>
+      </div>
+    </div>
+  </header>
+  <nav class="abas" aria-label="Páginas do resultado"><div class="abas-in"><a href="../">🏠 Início</a><a href="../floriano/" class="ativo" aria-current="page">🏆 Melhores de Floriano</a><a href="../piaui/">📍 Comparativo Piauí</a></div></nav>
+  <nav class="resumo" aria-label="Cursos">
+    <div class="resumo-in"><a class="chip" href="#curso-25">📊 Administração</a><a class="chip" href="#curso-26">🏗️ Edificações</a><a class="chip" href="#curso-27">⚙️ Eletromecânica</a><a class="chip" href="#curso-28">💻 Informática</a><a class="chip" href="#curso-29">🌱 Meio Ambiente</a><a class="chip" href="#curso-30">🧑‍💻 Desenvolvimento de Sistemas</a></div>
+  </nav>
+  <main>
+    <section class="curso" id="curso-25">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">📊</span>
+        <div>
+          <h2>Administração</h2>
+          <p>Técnico Integrado ao Médio · Manhã · 30 aprovados</p>
+        </div>
+      </header>
+      <div class="podio" role="list" aria-label="Três melhores colocados em Administração">
+        <div class="degrau l2">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">2º</div>
+            <div class="nome">Maria Antonia de Sousa Figueiredo</div>
+            <div class="parciais">Port. 30 · Mat. 22</div>
+          </div>
+          <div class="bloco">
+            <span class="total">52</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l1">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">1º</div>
+            <div class="nome">Joao Lucas Vieira Reis</div>
+            <div class="parciais">Port. 30 · Mat. 24</div>
+          </div>
+          <div class="bloco">
+            <span class="total">54</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l3">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">3º</div>
+            <div class="nome">Ana Teresa de Sousa Figueiredo</div>
+            <div class="parciais">Port. 29 · Mat. 23</div>
+          </div>
+          <div class="bloco">
+            <span class="total">52</span><span class="un">pontos</span>
+          </div>
+        </div>
+      </div>
+      <div class="ultimos">
+        <h3>Pontuação das 3 últimas colocações</h3>
+        <ul><li><span class="pos">28º</span><span class="barra" style="--p:64.8%"></span><span class="pt">35 <small>pts</small></span></li><li><span class="pos">29º</span><span class="barra" style="--p:61.1%"></span><span class="pt">33 <small>pts</small></span></li><li><span class="pos">30º</span><span class="barra" style="--p:55.6%"></span><span class="pt">30 <small>pts</small></span></li></ul>
+        <p class="corte">Menor pontuação aprovada: <strong>30 pontos</strong></p>
+      </div>
+    </section>
+    <section class="curso" id="curso-26">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">🏗️</span>
+        <div>
+          <h2>Edificações</h2>
+          <p>Técnico Integrado ao Médio · Manhã · 30 aprovados</p>
+        </div>
+      </header>
+      <div class="podio" role="list" aria-label="Três melhores colocados em Edificações">
+        <div class="degrau l2">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">2º</div>
+            <div class="nome">Lunna Marcia Moura Simplicio</div>
+            <div class="parciais">Port. 29 · Mat. 23</div>
+          </div>
+          <div class="bloco">
+            <span class="total">52</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l1">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">1º</div>
+            <div class="nome">Gabriel Coelho Romeiro Cardoso</div>
+            <div class="parciais">Port. 29 · Mat. 24</div>
+          </div>
+          <div class="bloco">
+            <span class="total">53</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l3">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">3º</div>
+            <div class="nome">Joao Pedro Dias Brito</div>
+            <div class="parciais">Port. 28 · Mat. 24</div>
+          </div>
+          <div class="bloco">
+            <span class="total">52</span><span class="un">pontos</span>
+          </div>
+        </div>
+      </div>
+      <div class="ultimos">
+        <h3>Pontuação das 3 últimas colocações</h3>
+        <ul><li><span class="pos">28º</span><span class="barra" style="--p:64.2%"></span><span class="pt">34 <small>pts</small></span></li><li><span class="pos">29º</span><span class="barra" style="--p:62.3%"></span><span class="pt">33 <small>pts</small></span></li><li><span class="pos">30º</span><span class="barra" style="--p:60.4%"></span><span class="pt">32 <small>pts</small></span></li></ul>
+        <p class="corte">Menor pontuação aprovada: <strong>32 pontos</strong></p>
+      </div>
+    </section>
+    <section class="curso" id="curso-27">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">⚙️</span>
+        <div>
+          <h2>Eletromecânica</h2>
+          <p>Técnico Integrado ao Médio · Manhã · 30 aprovados</p>
+        </div>
+      </header>
+      <div class="podio" role="list" aria-label="Três melhores colocados em Eletromecânica">
+        <div class="degrau l2">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">2º</div>
+            <div class="nome">Aurisson Luz da Silva</div>
+            <div class="parciais">Port. 28 · Mat. 25</div>
+          </div>
+          <div class="bloco">
+            <span class="total">53</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l1">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">1º</div>
+            <div class="nome">Clara Beatriz Alves dos Reis</div>
+            <div class="parciais">Port. 30 · Mat. 25</div>
+          </div>
+          <div class="bloco">
+            <span class="total">55</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l3">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">3º</div>
+            <div class="nome">Dayan Lucas Carreiro Lima</div>
+            <div class="parciais">Port. 28 · Mat. 24</div>
+          </div>
+          <div class="bloco">
+            <span class="total">52</span><span class="un">pontos</span>
+          </div>
+        </div>
+      </div>
+      <div class="ultimos">
+        <h3>Pontuação das 3 últimas colocações</h3>
+        <ul><li><span class="pos">28º</span><span class="barra" style="--p:45.5%"></span><span class="pt">25 <small>pts</small></span></li><li><span class="pos">29º</span><span class="barra" style="--p:41.8%"></span><span class="pt">23 <small>pts</small></span></li><li><span class="pos">30º</span><span class="barra" style="--p:41.8%"></span><span class="pt">23 <small>pts</small></span></li></ul>
+        <p class="corte">Menor pontuação aprovada: <strong>23 pontos</strong></p>
+      </div>
+    </section>
+    <section class="curso" id="curso-28">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">💻</span>
+        <div>
+          <h2>Informática</h2>
+          <p>Técnico Integrado ao Médio · Manhã · 30 aprovados</p>
+        </div>
+      </header>
+      <div class="podio" role="list" aria-label="Três melhores colocados em Informática">
+        <div class="degrau l2">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">2º</div>
+            <div class="nome">Isaac Cavalcante Carvalho</div>
+            <div class="parciais">Port. 29 · Mat. 24</div>
+          </div>
+          <div class="bloco">
+            <span class="total">53</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l1">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">1º</div>
+            <div class="nome">Adilas Carraco de Morais</div>
+            <div class="parciais">Port. 29 · Mat. 25</div>
+          </div>
+          <div class="bloco">
+            <span class="total">54</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l3">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">3º</div>
+            <div class="nome">Maria Eduarda Moreira Costa</div>
+            <div class="parciais">Port. 29 · Mat. 20</div>
+          </div>
+          <div class="bloco">
+            <span class="total">49</span><span class="un">pontos</span>
+          </div>
+        </div>
+      </div>
+      <div class="ultimos">
+        <h3>Pontuação das 3 últimas colocações</h3>
+        <ul><li><span class="pos">28º</span><span class="barra" style="--p:61.1%"></span><span class="pt">33 <small>pts</small></span></li><li><span class="pos">29º</span><span class="barra" style="--p:51.9%"></span><span class="pt">28 <small>pts</small></span></li><li><span class="pos">30º</span><span class="barra" style="--p:27.8%"></span><span class="pt">15 <small>pts</small></span></li></ul>
+        <p class="corte">Menor pontuação aprovada: <strong>15 pontos</strong></p>
+      </div>
+    </section>
+    <section class="curso" id="curso-29">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">🌱</span>
+        <div>
+          <h2>Meio Ambiente</h2>
+          <p>Técnico Integrado ao Médio · Manhã · 30 aprovados</p>
+        </div>
+      </header>
+      <div class="podio" role="list" aria-label="Três melhores colocados em Meio Ambiente">
+        <div class="degrau l2">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">2º</div>
+            <div class="nome">Lunna Alves Cronemberger</div>
+            <div class="parciais">Port. 30 · Mat. 21</div>
+          </div>
+          <div class="bloco">
+            <span class="total">51</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l1">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">1º</div>
+            <div class="nome">Isabelly Saraiva Martins</div>
+            <div class="parciais">Port. 28 · Mat. 24</div>
+          </div>
+          <div class="bloco">
+            <span class="total">52</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l3">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">3º</div>
+            <div class="nome">Arthur Bernardes Castelo Branco</div>
+            <div class="parciais">Port. 30 · Mat. 21</div>
+          </div>
+          <div class="bloco">
+            <span class="total">51</span><span class="un">pontos</span>
+          </div>
+        </div>
+      </div>
+      <div class="ultimos">
+        <h3>Pontuação das 3 últimas colocações</h3>
+        <ul><li><span class="pos">28º</span><span class="barra" style="--p:63.5%"></span><span class="pt">33 <small>pts</small></span></li><li><span class="pos">29º</span><span class="barra" style="--p:61.5%"></span><span class="pt">32 <small>pts</small></span></li><li><span class="pos">30º</span><span class="barra" style="--p:48.1%"></span><span class="pt">25 <small>pts</small></span></li></ul>
+        <p class="corte">Menor pontuação aprovada: <strong>25 pontos</strong></p>
+      </div>
+    </section>
+    <section class="curso" id="curso-30">
+      <header class="curso-cab">
+        <span class="ic" aria-hidden="true">🧑‍💻</span>
+        <div>
+          <h2>Desenvolvimento de Sistemas</h2>
+          <p>Concomitante ou Subsequente · Tarde · 28 aprovados</p>
+        </div>
+      </header>
+      <div class="podio" role="list" aria-label="Três melhores colocados em Desenvolvimento de Sistemas">
+        <div class="degrau l2">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">2º</div>
+            <div class="nome">Joao Gabriel de Carvalho</div>
+            <div class="parciais">Port. 21 · Mat. 26</div>
+          </div>
+          <div class="bloco">
+            <span class="total">47</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l1">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">1º</div>
+            <div class="nome">Bruno Vinicios da Silva Pereira</div>
+            <div class="parciais">Port. 23 · Mat. 25</div>
+          </div>
+          <div class="bloco">
+            <span class="total">48</span><span class="un">pontos</span>
+          </div>
+        </div>
+        <div class="degrau l3">
+          <div class="cand">
+            <div class="medalha" aria-hidden="true">3º</div>
+            <div class="nome">Rayel Raj do Nascimento Sousa</div>
+            <div class="parciais">Port. 22 · Mat. 22</div>
+          </div>
+          <div class="bloco">
+            <span class="total">44</span><span class="un">pontos</span>
+          </div>
+        </div>
+      </div>
+      <div class="ultimos">
+        <h3>Pontuação das 3 últimas colocações</h3>
+        <ul><li><span class="pos">26º</span><span class="barra" style="--p:27.1%"></span><span class="pt">13 <small>pts</small></span></li><li><span class="pos">27º</span><span class="barra" style="--p:25.0%"></span><span class="pt">12 <small>pts</small></span></li><li><span class="pos">28º</span><span class="barra" style="--p:18.8%"></span><span class="pt">9 <small>pts</small></span></li></ul>
+        <p class="corte">Menor pontuação aprovada: <strong>9 pontos</strong></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    Fonte: Lista de aprovados do Exame Classificatório 2027.1 – IFPI Campus Floriano (Comissão Organizadora, 22/12/2026).<br>
+    Pontuação total = Língua Portuguesa + Matemática. Ordem conforme a classificação oficial.
+    <br>Veja também o <a href="../piaui/">comparativo com os outros campi do Piauí</a>.
+    <div class="pdfs"><a href="../pdf/lista_aprovados_classificatorio_2027.1_FLORIANO.pdf">📄 Lista oficial – Campus Floriano (PDF)</a><a href="../pdf/lista_aprovados_classificatorio_2027.1_GERAL.pdf">📄 Lista oficial – todos os campi (PDF)</a></div>
+  </footer>
+</body>
+</html>
